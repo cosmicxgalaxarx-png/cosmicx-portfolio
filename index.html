@@ -934,11 +934,12 @@
 
       .contact-profile-links {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: 9px;
       }
 
       .contact-profile-links .button {
+        width: 100%;
         border-radius: 9px;
         text-align: center;
       }
@@ -1292,8 +1293,8 @@
           <button class="copy-button" type="button" data-copy="Gab201293">Copy</button>
         </div>
         <div class="contact-profile-links">
-          <a class="button" href="https://discord.com/users/1408440380445167666" target="_blank" rel="noopener noreferrer">Discord profile ↗</a>
-          <a class="button button-secondary" href="https://www.roblox.com/users/2351255017/profile" target="_blank" rel="noopener noreferrer">Roblox profile ↗</a>
+          <a class="button" href="https://discord.com/users/1408440380445167666" target="_blank" rel="noopener noreferrer">Open Discord profile ↗</a>
+          <a class="button button-secondary" href="https://www.roblox.com/users/2351255017/profile" target="_blank" rel="noopener noreferrer">Open Roblox profile ↗</a>
         </div>
         <p class="dialog-note" id="copy-status" aria-live="polite"></p>
       </section>
