@@ -798,6 +798,15 @@
         background: rgba(147, 51, 234, 0.18);
       }
 
+      .link-placeholder,
+      .link-placeholder:disabled {
+        border-style: dashed;
+        background: rgba(255, 255, 255, 0.025);
+        color: var(--dim);
+        cursor: not-allowed;
+        opacity: 0.9;
+      }
+
       .project-link-discord {
         border-color: rgba(129, 140, 248, 0.35);
         background: rgba(88, 101, 242, 0.13);
@@ -1287,7 +1296,8 @@
           summary: "Testing updates, reporting bugs, and contributing feedback for Protect The House From Monsters under Mango Jungles.",
           gameUrl: null,
           groupUrl: null,
-          discordUrl: "https://discord.gg/gDgs3RF5Dj"
+          discordUrl: "https://discord.gg/gDgs3RF5Dj",
+          showLinkPlaceholders: true
         },
         {
           name: "Revenant Games Studios",
@@ -1458,6 +1468,16 @@
         return link;
       }
 
+      function createLinkPlaceholder(label) {
+        const placeholder = document.createElement("button");
+        placeholder.className = "project-link link-placeholder";
+        placeholder.type = "button";
+        placeholder.disabled = true;
+        placeholder.textContent = `${label} · URL needed`;
+        placeholder.setAttribute("aria-label", `${label}: verified URL not provided`);
+        return placeholder;
+      }
+
       function openOverlay(overlay, focusTarget) {
         if (activeOverlay) closeOverlay();
         previousFocus = document.activeElement;
@@ -1492,8 +1512,10 @@
 
         const actions = document.getElementById("details-actions");
         actions.replaceChildren();
-        if (item.gameUrl) actions.append(createExternalLink(item.gameUrl, "Play game ↗", "button"));
-        if (item.groupUrl) actions.append(createExternalLink(item.groupUrl, "Roblox group ↗", "button button-secondary"));
+        if (item.gameUrl) actions.append(createExternalLink(item.gameUrl, "Play Game ↗", "button"));
+        else if (item.showLinkPlaceholders) actions.append(createLinkPlaceholder("Play Game"));
+        if (item.groupUrl) actions.append(createExternalLink(item.groupUrl, "Roblox Group ↗", "button button-secondary"));
+        else if (item.showLinkPlaceholders) actions.append(createLinkPlaceholder("Roblox Group"));
         if (item.discordUrl) actions.append(createExternalLink(item.discordUrl, "Join Discord ↗", "button button-secondary"));
         if (!actions.childElementCount) {
           const note = document.createElement("p");
@@ -1555,8 +1577,10 @@
 
         const actions = document.createElement("div");
         actions.className = "project-actions";
-        if (item.gameUrl) actions.append(createExternalLink(item.gameUrl, "Play ↗"));
-        if (item.groupUrl) actions.append(createExternalLink(item.groupUrl, "Group ↗"));
+        if (item.gameUrl) actions.append(createExternalLink(item.gameUrl, "Play Game ↗"));
+        else if (item.showLinkPlaceholders) actions.append(createLinkPlaceholder("Play Game"));
+        if (item.groupUrl) actions.append(createExternalLink(item.groupUrl, "Roblox Group ↗"));
+        else if (item.showLinkPlaceholders) actions.append(createLinkPlaceholder("Roblox Group"));
         if (item.discordUrl) actions.append(createExternalLink(item.discordUrl, "Discord ↗", "project-link-discord"));
         if (!actions.childElementCount) {
           const note = document.createElement("span");
