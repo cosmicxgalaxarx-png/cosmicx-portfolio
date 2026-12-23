@@ -198,6 +198,14 @@
         padding-block: 84px 68px;
       }
 
+      .hero > * {
+        animation: riseIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .hero > *:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+
       .eyebrow,
       .section-kicker {
         color: var(--purple);
@@ -473,6 +481,8 @@
         background: var(--surface);
         cursor: pointer;
         text-align: left;
+        opacity: 0;
+        animation: timelineIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
       }
 
@@ -564,14 +574,16 @@
 
       .project-card {
         display: flex;
-        min-height: 260px;
+        min-height: 360px;
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: var(--radius);
         background: var(--surface);
         backdrop-filter: blur(12px);
-        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        opacity: 0;
+        animation: cardRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
       }
 
       .project-card[hidden] {
@@ -579,20 +591,28 @@
       }
 
       .project-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-7px) scale(1.012);
         border-color: var(--line-bright);
-        box-shadow: 0 16px 38px rgba(107, 33, 168, 0.2);
+        box-shadow: 0 18px 44px rgba(107, 33, 168, 0.34);
       }
 
       .project-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 10px;
-        min-height: 56px;
-        padding: 14px 16px;
+        position: relative;
+        height: 176px;
+        overflow: hidden;
         border-bottom: 1px solid rgba(192, 132, 252, 0.14);
         background: linear-gradient(120deg, rgba(107, 33, 168, 0.32), rgba(30, 27, 75, 0.45));
+      }
+
+      .project-top .badge,
+      .project-top .project-index {
+        position: absolute;
+        z-index: 4;
+        top: 12px;
+      }
+
+      .project-top .badge {
+        left: 12px;
       }
 
       .project-card[data-status="past"] .project-top {
@@ -604,9 +624,119 @@
       }
 
       .project-index {
+        right: 12px;
         color: rgba(255, 255, 255, 0.55);
         font-family: "DM Mono", monospace;
         font-size: 0.72rem;
+      }
+
+      .project-artwork,
+      .detail-artwork {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 72% 28%, rgba(216, 180, 254, 0.72), transparent 4%),
+          radial-gradient(circle at 78% 34%, rgba(192, 132, 252, 0.32), transparent 17%),
+          radial-gradient(circle at 23% 75%, rgba(129, 140, 248, 0.24), transparent 20%),
+          linear-gradient(135deg, #241049 0%, #15092b 48%, #090611 100%);
+      }
+
+      .project-artwork {
+        position: absolute;
+        inset: 0;
+      }
+
+      .project-artwork::before,
+      .detail-artwork::before {
+        position: absolute;
+        z-index: -1;
+        inset: -30%;
+        background-image:
+          linear-gradient(rgba(216, 180, 254, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(216, 180, 254, 0.08) 1px, transparent 1px);
+        background-size: 24px 24px;
+        content: "";
+        transform: perspective(420px) rotateX(58deg) rotateZ(-12deg) translateY(24%);
+      }
+
+      .project-artwork::after,
+      .detail-artwork::after {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(4, 2, 10, 0.02) 48%, rgba(4, 2, 10, 0.76) 100%),
+          linear-gradient(90deg, rgba(147, 51, 234, 0.12), transparent 42%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .art-planet {
+        position: absolute;
+        z-index: 1;
+        right: 12%;
+        bottom: -24%;
+        width: 112px;
+        height: 112px;
+        border: 1px solid rgba(233, 213, 255, 0.44);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #e9d5ff 0 3%, #c084fc 4% 18%, #7e22ce 38%, #2e1065 70%);
+        box-shadow: 0 0 32px rgba(192, 132, 252, 0.5), 0 0 70px rgba(147, 51, 234, 0.24);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .art-planet::after {
+        position: absolute;
+        width: 155%;
+        height: 34%;
+        left: -28%;
+        top: 33%;
+        border: 2px solid rgba(216, 180, 254, 0.5);
+        border-radius: 50%;
+        content: "";
+        transform: rotate(-14deg);
+      }
+
+      .art-name {
+        position: absolute;
+        z-index: 3;
+        left: 14px;
+        bottom: 12px;
+        max-width: 72%;
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.05rem, 2vw, 1.32rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .game-artwork-img {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 0.42s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .game-artwork-img.is-loaded {
+        opacity: 1;
+      }
+
+      .project-card:hover .game-artwork-img.is-loaded,
+      .project-card:hover .art-planet {
+        transform: scale(1.075);
+      }
+
+      .project-card:hover .art-name {
+        transform: translateY(-4px);
       }
 
       .project-body {
@@ -725,6 +855,10 @@
         display: none;
       }
 
+      .overlay:not([hidden]) {
+        animation: overlayFade 0.2s ease both;
+      }
+
       .dialog {
         position: relative;
         width: min(480px, 100%);
@@ -735,6 +869,26 @@
         border-radius: 20px;
         background: #130c20;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.64);
+        transform-origin: center;
+        animation: modalPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .detail-artwork {
+        height: 210px;
+        margin: 8px 0 18px;
+        border: 1px solid rgba(192, 132, 252, 0.24);
+        border-radius: 15px;
+      }
+
+      .detail-artwork .art-planet {
+        width: 138px;
+        height: 138px;
+      }
+
+      .detail-artwork .art-name {
+        left: 18px;
+        bottom: 16px;
+        font-size: 1.55rem;
       }
 
       .dialog h2 {
@@ -823,6 +977,31 @@
         font-weight: 700;
       }
 
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(22px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes cardRise {
+        from { opacity: 0; transform: translateY(26px) scale(0.975); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes timelineIn {
+        from { opacity: 0; transform: translateX(18px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+
+      @keyframes overlayFade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes modalPop {
+        from { opacity: 0; transform: translateY(18px) scale(0.94); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
       .dialog-note {
         min-height: 1.4em;
         margin: 10px 0 0;
@@ -906,7 +1085,15 @@
         }
 
         .project-card {
-          min-height: 235px;
+          min-height: 350px;
+        }
+
+        .project-top {
+          height: 168px;
+        }
+
+        .detail-artwork {
+          height: 180px;
         }
 
         .timeline-item {
@@ -1056,6 +1243,7 @@
     <div class="overlay" id="details-overlay" hidden>
       <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="details-title" aria-describedby="details-summary">
         <button class="close-button" type="button" data-close-overlay aria-label="Close details">×</button>
+        <div id="details-artwork"></div>
         <div id="details-badge"></div>
         <h2 id="details-title"></h2>
         <div class="dialog-role" id="details-role"></div>
@@ -1215,8 +1403,49 @@
       function createBadge(item) {
         const badge = document.createElement("span");
         badge.className = `badge ${item.takedown ? "badge-takedown" : item.status === "active" ? "badge-active" : "badge-past"}`;
-        badge.textContent = item.takedown ? "Taken down" : item.status === "active" ? "Active" : "Past";
+        badge.textContent = item.takedown ? "Taken Down 2026" : item.status === "active" ? "Active" : "Past";
         return badge;
+      }
+
+      function createArtwork(item, modal = false) {
+        const artwork = document.createElement("div");
+        artwork.className = modal ? "detail-artwork" : "project-artwork";
+        artwork.setAttribute("aria-label", `${item.name} stylized Roblox artwork`);
+
+        const planet = document.createElement("span");
+        planet.className = "art-planet";
+        planet.setAttribute("aria-hidden", "true");
+
+        const name = document.createElement("span");
+        name.className = "art-name";
+        name.textContent = item.name;
+
+        artwork.append(planet, name);
+
+        const placeMatch = item.gameUrl?.match(/\/games\/(\d+)/);
+        if (placeMatch) {
+          const image = document.createElement("img");
+          image.className = "game-artwork-img";
+          image.alt = `${item.name} Roblox thumbnail`;
+          image.loading = modal ? "eager" : "lazy";
+          image.decoding = "async";
+          image.addEventListener("load", () => image.classList.add("is-loaded"));
+          image.addEventListener("error", () => image.remove());
+          artwork.append(image);
+
+          fetch(`https://thumbnails.roblox.com/v1/places/gameicons?placeIds=${placeMatch[1]}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false`)
+            .then((response) => {
+              if (!response.ok) throw new Error(`Thumbnail request failed: ${response.status}`);
+              return response.json();
+            })
+            .then((data) => {
+              const thumbnail = data.data?.find((entry) => entry.targetId === Number(placeMatch[1]))?.imageUrl;
+              if (thumbnail) image.src = thumbnail;
+            })
+            .catch(() => image.remove());
+        }
+
+        return artwork;
       }
 
       function createExternalLink(url, label, extraClass = "") {
@@ -1247,6 +1476,7 @@
       function showDetails(item) {
         const title = document.getElementById("details-title");
         document.getElementById("details-badge").replaceChildren(createBadge(item));
+        document.getElementById("details-artwork").replaceChildren(createArtwork(item, true));
         title.textContent = item.name;
         document.getElementById("details-role").textContent = item.role;
         document.getElementById("details-summary").textContent = item.summary;
@@ -1293,6 +1523,7 @@
         role.textContent = item.role;
         text.append(name, role);
         row.append(number, text, createBadge(item));
+        row.style.animationDelay = `${0.05 + index * 0.055}s`;
         row.addEventListener("click", () => showDetails(item));
         timeline.append(row);
 
@@ -1300,9 +1531,11 @@
         card.className = "project-card";
         card.dataset.status = item.status;
         card.dataset.takedown = String(Boolean(item.takedown));
+        card.style.animationDelay = `${0.04 + index * 0.07}s`;
 
         const top = document.createElement("div");
         top.className = "project-top";
+        top.append(createArtwork(item));
         top.append(createBadge(item));
         const cardIndex = document.createElement("span");
         cardIndex.className = "project-index";
