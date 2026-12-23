@@ -568,13 +568,13 @@
 
       .project-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
       }
 
       .project-card {
         display: flex;
-        min-height: 360px;
+        min-height: 410px;
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--line);
@@ -598,7 +598,9 @@
 
       .project-top {
         position: relative;
-        height: 176px;
+        height: auto;
+        aspect-ratio: 2.15;
+        min-height: 174px;
         overflow: hidden;
         border-bottom: 1px solid rgba(192, 132, 252, 0.14);
         background: linear-gradient(120deg, rgba(107, 33, 168, 0.32), rgba(30, 27, 75, 0.45));
@@ -666,7 +668,7 @@
         z-index: 2;
         inset: 0;
         background:
-          linear-gradient(180deg, rgba(4, 2, 10, 0.02) 48%, rgba(4, 2, 10, 0.76) 100%),
+          linear-gradient(180deg, rgba(4, 2, 10, 0.04) 38%, rgba(4, 2, 10, 0.78) 100%),
           linear-gradient(90deg, rgba(147, 51, 234, 0.12), transparent 42%);
         content: "";
         pointer-events: none;
@@ -730,6 +732,11 @@
         opacity: 1;
       }
 
+      .project-artwork .game-artwork-img,
+      .detail-artwork .game-artwork-img {
+        transform: scale(1.015);
+      }
+
       .project-card:hover .game-artwork-img.is-loaded,
       .project-card:hover .art-planet {
         transform: scale(1.075);
@@ -747,16 +754,80 @@
         padding: 17px 18px 18px;
       }
 
+      .project-identity {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        width: 100%;
+        align-items: flex-end;
+        gap: 14px;
+        margin-top: -48px;
+        margin-bottom: 14px;
+      }
+
+      .project-heading {
+        min-width: 0;
+        padding-bottom: 2px;
+      }
+
       .project-body h3 {
-        margin-bottom: 2px;
-        font-size: 1.18rem;
+        margin-bottom: 3px;
+        font-size: clamp(1.16rem, 2.5vw, 1.45rem);
         letter-spacing: -0.035em;
       }
 
       .project-subtitle {
-        margin-bottom: 12px;
+        margin-bottom: 0;
         color: var(--purple);
         font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .game-icon {
+        position: relative;
+        display: grid;
+        width: 84px;
+        height: 84px;
+        flex: 0 0 84px;
+        place-items: center;
+        overflow: hidden;
+        border: 4px solid rgba(255, 255, 255, 0.94);
+        border-radius: 22px;
+        background:
+          radial-gradient(circle at 75% 25%, rgba(216, 180, 254, 0.9), transparent 5%),
+          linear-gradient(145deg, #9333ea, #1e1b4b 72%);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), 0 0 22px rgba(192, 132, 252, 0.22);
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        transform: translateY(3px);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      }
+
+      .project-card:hover .game-icon {
+        transform: translateY(0) rotate(-2deg);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 26px rgba(192, 132, 252, 0.34);
+      }
+
+      .game-icon-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .game-icon-img.is-loaded {
+        opacity: 1;
+      }
+
+      .project-stats {
+        margin: -5px 0 11px;
+        color: var(--purple);
+        font-size: 0.78rem;
         font-weight: 600;
       }
 
@@ -883,7 +954,8 @@
       }
 
       .detail-artwork {
-        height: 210px;
+        height: auto;
+        aspect-ratio: 1.9;
         margin: 8px 0 18px;
         border: 1px solid rgba(192, 132, 252, 0.24);
         border-radius: 15px;
@@ -898,6 +970,24 @@
         left: 18px;
         bottom: 16px;
         font-size: 1.55rem;
+      }
+
+      .detail-artwork-wrap {
+        position: relative;
+        margin-bottom: 24px;
+      }
+
+      .detail-artwork-wrap .detail-artwork {
+        margin: 8px 0 0;
+      }
+
+      .detail-game-icon {
+        position: relative;
+        z-index: 4;
+        width: 88px;
+        height: 88px;
+        margin: -38px 0 0 18px;
+        transform: none;
       }
 
       .dialog h2 {
@@ -1046,9 +1136,7 @@
           gap: 25px;
         }
 
-        .project-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+        .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       @media (max-width: 600px) {
@@ -1106,15 +1194,34 @@
         }
 
         .project-card {
-          min-height: 350px;
+          min-height: 390px;
         }
 
         .project-top {
-          height: 168px;
+          aspect-ratio: 1.8;
+          min-height: 152px;
         }
 
         .detail-artwork {
-          height: 180px;
+          aspect-ratio: 1.6;
+        }
+
+        .game-icon {
+          width: 70px;
+          height: 70px;
+          flex-basis: 70px;
+          border-radius: 18px;
+        }
+
+        .project-identity {
+          gap: 11px;
+          margin-top: -40px;
+        }
+
+        .detail-game-icon {
+          width: 76px;
+          height: 76px;
+          margin-top: -32px;
         }
 
         .timeline-item {
@@ -1424,6 +1531,7 @@
       const contactOverlay = document.getElementById("contact-overlay");
       let activeOverlay = null;
       let previousFocus = null;
+      const robloxArtworkCache = new Map();
 
       function createBadge(item) {
         const badge = document.createElement("span");
@@ -1435,7 +1543,8 @@
       function createArtwork(item, modal = false) {
         const artwork = document.createElement("div");
         artwork.className = modal ? "detail-artwork" : "project-artwork";
-        artwork.setAttribute("aria-label", `${item.name} stylized Roblox artwork`);
+        artwork.setAttribute("role", "img");
+        artwork.setAttribute("aria-label", `${item.name} game banner artwork`);
 
         const planet = document.createElement("span");
         planet.className = "art-planet";
@@ -1451,26 +1560,91 @@
         if (placeMatch) {
           const image = document.createElement("img");
           image.className = "game-artwork-img";
-          image.alt = `${item.name} Roblox thumbnail`;
+          image.alt = "";
           image.loading = modal ? "eager" : "lazy";
           image.decoding = "async";
           image.addEventListener("load", () => image.classList.add("is-loaded"));
           image.addEventListener("error", () => image.remove());
           artwork.append(image);
-
-          fetch(`https://thumbnails.roblox.com/v1/places/gameicons?placeIds=${placeMatch[1]}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false`)
-            .then((response) => {
-              if (!response.ok) throw new Error(`Thumbnail request failed: ${response.status}`);
-              return response.json();
-            })
-            .then((data) => {
-              const thumbnail = data.data?.find((entry) => entry.targetId === Number(placeMatch[1]))?.imageUrl;
-              if (thumbnail) image.src = thumbnail;
-            })
-            .catch(() => image.remove());
+          loadRobloxArtwork(placeMatch[1]).then((images) => {
+            if (images?.bannerUrl) image.src = images.bannerUrl;
+          });
         }
 
         return artwork;
+      }
+
+      function createGameIcon(item, modal = false) {
+        const icon = document.createElement("span");
+        icon.className = `game-icon${modal ? " detail-game-icon" : ""}`;
+        icon.setAttribute("aria-label", `${item.name} game icon`);
+
+        const initials = document.createElement("span");
+        initials.setAttribute("aria-hidden", "true");
+        initials.textContent = item.name.trim().charAt(0).toUpperCase();
+        icon.append(initials);
+
+        const placeMatch = item.gameUrl?.match(/\/games\/(\d+)/);
+        if (placeMatch) {
+          const image = document.createElement("img");
+          image.className = "game-icon-img";
+          image.alt = "";
+          image.loading = modal ? "eager" : "lazy";
+          image.decoding = "async";
+          image.addEventListener("load", () => image.classList.add("is-loaded"));
+          image.addEventListener("error", () => image.remove());
+          icon.append(image);
+          loadRobloxArtwork(placeMatch[1]).then((images) => {
+            if (images?.iconUrl) image.src = images.iconUrl;
+          });
+        }
+
+        return icon;
+      }
+
+      function loadRobloxArtwork(placeId) {
+        if (robloxArtworkCache.has(placeId)) return robloxArtworkCache.get(placeId);
+
+        const request = Promise.allSettled([
+          fetch(`https://games.roblox.com/v1/games/multiget-place-details?placeIds=${placeId}`)
+            .then((response) => response.ok ? response.json() : null),
+          fetch(`https://thumbnails.roblox.com/v1/places/gameicons?placeIds=${placeId}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false`)
+            .then((response) => response.ok ? response.json() : null)
+        ])
+          .then(async ([detailsResult, iconsResult]) => {
+            const details = detailsResult.status === "fulfilled" ? detailsResult.value : null;
+            const icons = iconsResult.status === "fulfilled" ? iconsResult.value : null;
+            const place = Array.isArray(details) ? details[0] : null;
+            const universeId = place?.universeId;
+            let bannerUrl = null;
+
+            if (universeId) {
+              const bannerResponse = await fetch(
+                `https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${universeId}&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false`
+              );
+              if (bannerResponse.ok) {
+                const banners = await bannerResponse.json();
+                const thumbnails = banners.data?.[0]?.thumbnails ?? [];
+                bannerUrl = (
+                  thumbnails.find((thumbnail) => thumbnail.state === "Completed" || thumbnail.status === "Completed") ??
+                  thumbnails.find((thumbnail) => thumbnail.imageUrl)
+                )?.imageUrl ?? null;
+              }
+            }
+
+            const iconUrl = icons?.data?.find((entry) => entry.targetId === Number(placeId))?.imageUrl ?? null;
+            if (!bannerUrl && !iconUrl) {
+              console.warn(`Roblox artwork unavailable for place ${placeId}; using cosmic fallback artwork.`);
+            }
+            return { bannerUrl, iconUrl };
+          })
+          .catch((error) => {
+            console.warn(`Roblox artwork unavailable for place ${placeId}; using cosmic fallback artwork.`, error);
+            return null;
+          });
+
+        robloxArtworkCache.set(placeId, request);
+        return request;
       }
 
       function createExternalLink(url, label, extraClass = "") {
@@ -1511,7 +1685,10 @@
       function showDetails(item) {
         const title = document.getElementById("details-title");
         document.getElementById("details-badge").replaceChildren(createBadge(item));
-        document.getElementById("details-artwork").replaceChildren(createArtwork(item, true));
+        const artwork = document.createElement("div");
+        artwork.className = "detail-artwork-wrap";
+        artwork.append(createArtwork(item, true), createGameIcon(item, true));
+        document.getElementById("details-artwork").replaceChildren(artwork);
         title.textContent = item.name;
         document.getElementById("details-role").textContent = item.role;
         document.getElementById("details-summary").textContent = item.summary;
@@ -1586,6 +1763,21 @@
         const subtitle = document.createElement("div");
         subtitle.className = "project-subtitle";
         subtitle.textContent = item.subtitle;
+
+        const identity = document.createElement("div");
+        identity.className = "project-identity";
+        const headingGroup = document.createElement("div");
+        headingGroup.className = "project-heading";
+        headingGroup.append(heading, subtitle);
+        identity.append(createGameIcon(item), headingGroup);
+
+        let projectStats;
+        if (item.stats) {
+          projectStats = document.createElement("div");
+          projectStats.className = "project-stats";
+          projectStats.textContent = item.stats;
+        }
+
         const projectRole = document.createElement("p");
         projectRole.className = "project-role";
         projectRole.textContent = item.role;
@@ -1609,7 +1801,9 @@
         detailsButton.textContent = "Details";
         detailsButton.addEventListener("click", () => showDetails(item));
         actions.append(detailsButton);
-        body.append(heading, subtitle, projectRole, actions);
+        body.append(identity);
+        if (projectStats) body.append(projectStats);
+        body.append(projectRole, actions);
         card.append(top, body);
         projectGrid.append(card);
       });
