@@ -574,7 +574,7 @@
 
       .project-card {
         display: flex;
-        min-height: 410px;
+        min-height: 500px;
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--line);
@@ -831,6 +831,44 @@
         font-weight: 600;
       }
 
+      .project-gallery,
+      .detail-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+
+      .project-gallery {
+        margin: 0 0 14px;
+      }
+
+      .project-gallery img,
+      .detail-gallery img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.55;
+        border: 1px solid rgba(192, 132, 252, 0.2);
+        border-radius: 10px;
+        background: rgba(147, 51, 234, 0.12);
+        object-fit: cover;
+        transition: transform 0.22s ease, border-color 0.22s ease;
+      }
+
+      .project-gallery img:hover {
+        transform: translateY(-3px) scale(1.025);
+        border-color: var(--line-bright);
+      }
+
+      .detail-gallery {
+        margin: 0 0 20px;
+      }
+
+      .detail-gallery img {
+        aspect-ratio: 1.6;
+        border-radius: 9px;
+      }
+
       .project-role {
         margin-bottom: 16px;
         color: var(--muted);
@@ -1005,6 +1043,10 @@
       .dialog-summary {
         margin: 18px 0 22px;
         color: var(--muted);
+      }
+
+      .dialog-summary:empty {
+        display: none;
       }
 
       .dialog-meta {
@@ -1377,6 +1419,7 @@
         <div class="dialog-role" id="details-role"></div>
         <div class="dialog-meta" id="details-meta"></div>
         <p class="dialog-summary" id="details-summary"></p>
+        <div id="details-gallery"></div>
         <div class="dialog-actions" id="details-actions"></div>
       </section>
     </div>
@@ -1419,7 +1462,14 @@
           gameUrl: null,
           groupUrl: null,
           discordUrl: "https://discord.gg/gDgs3RF5Dj",
-          showLinkPlaceholders: true
+          showLinkPlaceholders: true,
+          bannerImage: "assets/mango-jungles/banner.jpeg",
+          iconImage: "assets/mango-jungles/icon.jpeg",
+          galleryImages: [
+            "assets/mango-jungles/gallery-1.png",
+            "assets/mango-jungles/gallery-2.jpeg",
+            "assets/mango-jungles/gallery-3.jpeg"
+          ]
         },
         {
           name: "Revenant Games Studios",
@@ -1566,9 +1616,23 @@
           image.addEventListener("load", () => image.classList.add("is-loaded"));
           image.addEventListener("error", () => image.remove());
           artwork.append(image);
-          loadRobloxArtwork(placeMatch[1]).then((images) => {
-            if (images?.bannerUrl) image.src = images.bannerUrl;
-          });
+          if (item.bannerImage) {
+            image.src = item.bannerImage;
+          } else {
+            loadRobloxArtwork(placeMatch[1]).then((images) => {
+              if (images?.bannerUrl) image.src = images.bannerUrl;
+            });
+          }
+        } else if (item.bannerImage) {
+          const image = document.createElement("img");
+          image.className = "game-artwork-img";
+          image.alt = "";
+          image.loading = modal ? "eager" : "lazy";
+          image.decoding = "async";
+          image.addEventListener("load", () => image.classList.add("is-loaded"));
+          image.addEventListener("error", () => image.remove());
+          image.src = item.bannerImage;
+          artwork.append(image);
         }
 
         return artwork;
@@ -1594,12 +1658,46 @@
           image.addEventListener("load", () => image.classList.add("is-loaded"));
           image.addEventListener("error", () => image.remove());
           icon.append(image);
-          loadRobloxArtwork(placeMatch[1]).then((images) => {
-            if (images?.iconUrl) image.src = images.iconUrl;
-          });
+          if (item.iconImage) {
+            image.src = item.iconImage;
+          } else {
+            loadRobloxArtwork(placeMatch[1]).then((images) => {
+              if (images?.iconUrl) image.src = images.iconUrl;
+            });
+          }
+        } else if (item.iconImage) {
+          const image = document.createElement("img");
+          image.className = "game-icon-img";
+          image.alt = "";
+          image.loading = modal ? "eager" : "lazy";
+          image.decoding = "async";
+          image.addEventListener("load", () => image.classList.add("is-loaded"));
+          image.addEventListener("error", () => image.remove());
+          image.src = item.iconImage;
+          icon.append(image);
         }
 
         return icon;
+      }
+
+      function createGallery(item, modal = false) {
+        if (!item.galleryImages?.length) return null;
+
+        const gallery = document.createElement("div");
+        gallery.className = modal ? "detail-gallery" : "project-gallery";
+        gallery.setAttribute("role", "group");
+        gallery.setAttribute("aria-label", `${item.name} screenshots`);
+
+        item.galleryImages.forEach((source, index) => {
+          const image = document.createElement("img");
+          image.src = source;
+          image.alt = `${item.name} screenshot ${index + 1}`;
+          image.loading = modal ? "eager" : "lazy";
+          image.decoding = "async";
+          gallery.append(image);
+        });
+
+        return gallery;
       }
 
       function loadRobloxArtwork(placeId) {
@@ -1689,6 +1787,8 @@
         artwork.className = "detail-artwork-wrap";
         artwork.append(createArtwork(item, true), createGameIcon(item, true));
         document.getElementById("details-artwork").replaceChildren(artwork);
+        const gallery = createGallery(item, true);
+        document.getElementById("details-gallery").replaceChildren(...(gallery ? [gallery] : []));
         title.textContent = item.name;
         document.getElementById("details-role").textContent = item.role;
         document.getElementById("details-summary").textContent = item.summary;
@@ -1781,6 +1881,7 @@
         const projectRole = document.createElement("p");
         projectRole.className = "project-role";
         projectRole.textContent = item.role;
+        const gallery = createGallery(item);
 
         const actions = document.createElement("div");
         actions.className = "project-actions";
@@ -1803,7 +1904,9 @@
         actions.append(detailsButton);
         body.append(identity);
         if (projectStats) body.append(projectStats);
-        body.append(projectRole, actions);
+        body.append(projectRole);
+        if (gallery) body.append(gallery);
+        body.append(actions);
         card.append(top, body);
         projectGrid.append(card);
       });
