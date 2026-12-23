@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Cosmicx — Roblox developer and Discord community architect. Integration, engineering, tools, GFX, VFX, and playtesting across high-impact experiences."
+    />
+    <meta name="theme-color" content="#090611" />
+    <title>Cosmicx — Developer &amp; Community Architect</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23c084fc'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #090611;
+        --surface: rgba(22, 15, 36, 0.8);
+        --surface-raised: rgba(32, 21, 51, 0.94);
+        --line: rgba(192, 132, 252, 0.2);
+        --line-bright: rgba(192, 132, 252, 0.56);
+        --purple: #c084fc;
+        --purple-dark: #9333ea;
+        --indigo: #818cf8;
+        --text: #f8f6ff;
+        --muted: #b7adc7;
+        --dim: #877b99;
+        --green: #6ee7b7;
+        --red: #fca5a5;
+        --radius: 18px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      button {
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #e9d5ff;
+        outline-offset: 4px;
+      }
+
+      .cosmos {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 75% 48% at 8% 8%, rgba(147, 51, 234, 0.22), transparent 68%),
+          radial-gradient(ellipse 58% 42% at 94% 24%, rgba(99, 102, 241, 0.16), transparent 68%),
+          radial-gradient(ellipse 70% 50% at 52% 96%, rgba(107, 33, 168, 0.2), transparent 70%),
+          linear-gradient(180deg, #090611, #10091b 52%, #090611);
+      }
+
+      .cosmos::after {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+          radial-gradient(1.5px 1.5px at 28% 42%, #d8b4fe, transparent),
+          radial-gradient(1px 1px at 45% 12%, #fff, transparent),
+          radial-gradient(1.5px 1.5px at 67% 31%, #c084fc, transparent),
+          radial-gradient(1px 1px at 82% 15%, #fff, transparent),
+          radial-gradient(1px 1px at 91% 58%, #d8b4fe, transparent),
+          radial-gradient(1.5px 1.5px at 18% 76%, #c084fc, transparent),
+          radial-gradient(1px 1px at 54% 84%, #fff, transparent);
+        background-size: 520px 520px;
+        content: "";
+        opacity: 0.34;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 44px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.16);
+        background: rgba(9, 6, 17, 0.82);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--purple), var(--indigo));
+        box-shadow: 0 0 16px rgba(192, 132, 252, 0.75);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.91rem;
+        text-decoration: none;
+        transition: color 0.18s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--purple);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 17px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--purple-dark), #7e22ce);
+        color: #fff;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 26px rgba(147, 51, 234, 0.28);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+        align-items: center;
+        gap: 56px;
+        padding-block: 84px 68px;
+      }
+
+      .eyebrow,
+      .section-kicker {
+        color: var(--purple);
+        font-family: "DM Mono", monospace;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 20px;
+        padding: 7px 13px;
+        border: 1px solid rgba(192, 132, 252, 0.32);
+        border-radius: 999px;
+        background: rgba(147, 51, 234, 0.12);
+        color: #ead7ff;
+        letter-spacing: 0.01em;
+        text-transform: none;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 12px rgba(110, 231, 183, 0.7);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .hero h1 {
+        margin-bottom: 16px;
+        background: linear-gradient(130deg, #fff 16%, #ead7ff 58%, #c084fc);
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(3.4rem, 8vw, 6.4rem);
+        letter-spacing: -0.075em;
+        line-height: 0.98;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-copy {
+        max-width: 590px;
+        margin-bottom: 27px;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.7vw, 1.13rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .button-secondary {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: #f3e8ff;
+      }
+
+      .music-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        padding: 6px 12px 6px 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(22, 15, 36, 0.7);
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+      }
+
+      .music-button:hover {
+        border-color: var(--line-bright);
+      }
+
+      .play-icon {
+        display: grid;
+        width: 29px;
+        height: 29px;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--purple-dark), var(--indigo));
+        font-size: 0.75rem;
+      }
+
+      .music-label {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .music-button[aria-pressed="true"] .play-icon {
+        background: linear-gradient(135deg, #6d28d9, #4338ca);
+      }
+
+      .hero-card {
+        position: relative;
+        padding: 24px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 100% 0, rgba(192, 132, 252, 0.16), transparent 38%),
+          var(--surface);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(12px);
+      }
+
+      .hero-card-label {
+        margin-bottom: 20px;
+        color: var(--dim);
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .proof-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-block: 16px;
+        border-top: 1px solid rgba(168, 85, 247, 0.16);
+      }
+
+      .proof-value {
+        color: #f3e8ff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .proof-caption {
+        color: var(--dim);
+        font-size: 0.82rem;
+      }
+
+      .proof-tag {
+        padding: 4px 9px;
+        border: 1px solid rgba(192, 132, 252, 0.25);
+        border-radius: 999px;
+        background: rgba(147, 51, 234, 0.12);
+        color: var(--purple);
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        white-space: nowrap;
+      }
+
+      .stats-band {
+        margin-bottom: 78px;
+        padding-block: 34px;
+        border-top: 1px solid rgba(192, 132, 252, 0.16);
+        border-bottom: 1px solid rgba(192, 132, 252, 0.16);
+        background: linear-gradient(90deg, rgba(107, 33, 168, 0.12), rgba(20, 11, 38, 0.48), rgba(99, 102, 241, 0.08));
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        text-align: center;
+      }
+
+      .stat-value {
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .section {
+        margin-bottom: 78px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.17);
+      }
+
+      .section-heading h2 {
+        margin-bottom: 0;
+        font-size: clamp(1.6rem, 3vw, 2rem);
+        letter-spacing: -0.045em;
+      }
+
+      .section-kicker {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .section-intro {
+        max-width: 700px;
+        margin-bottom: 24px;
+        color: var(--muted);
+      }
+
+      .experience-layout {
+        display: grid;
+        grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.28fr);
+        gap: 38px;
+      }
+
+      .experience-copy h2 {
+        margin-bottom: 12px;
+        font-size: 2rem;
+        letter-spacing: -0.05em;
+      }
+
+      .experience-copy p {
+        color: var(--muted);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .chip,
+      .meta-chip {
+        padding: 6px 10px;
+        border: 1px solid rgba(192, 132, 252, 0.24);
+        border-radius: 999px;
+        background: rgba(147, 51, 234, 0.1);
+        color: #e9d5ff;
+        font-size: 0.76rem;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 9px;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 35px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+      }
+
+      .timeline-item:hover {
+        transform: translateX(3px);
+        border-color: var(--line-bright);
+        background: var(--surface-raised);
+      }
+
+      .timeline-number {
+        color: var(--purple);
+        font-family: "DM Mono", monospace;
+        font-size: 0.77rem;
+      }
+
+      .timeline-name {
+        display: block;
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .timeline-role {
+        display: block;
+        color: var(--dim);
+        font-size: 0.78rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        padding: 4px 9px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .badge-active {
+        border-color: rgba(110, 231, 183, 0.27);
+        background: rgba(52, 211, 153, 0.1);
+        color: var(--green);
+      }
+
+      .badge-past {
+        border-color: rgba(167, 139, 250, 0.26);
+        background: rgba(167, 139, 250, 0.1);
+        color: #c4b5fd;
+      }
+
+      .badge-takedown {
+        border-color: rgba(248, 113, 113, 0.28);
+        background: rgba(248, 113, 113, 0.1);
+        color: var(--red);
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-button {
+        padding: 7px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(22, 15, 36, 0.72);
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.82rem;
+        transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+
+      .filter-button:hover,
+      .filter-button[aria-pressed="true"] {
+        border-color: var(--line-bright);
+        background: rgba(147, 51, 234, 0.2);
+        color: #fff;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .project-card {
+        display: flex;
+        min-height: 260px;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .project-card[hidden] {
+        display: none;
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--line-bright);
+        box-shadow: 0 16px 38px rgba(107, 33, 168, 0.2);
+      }
+
+      .project-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 56px;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(192, 132, 252, 0.14);
+        background: linear-gradient(120deg, rgba(107, 33, 168, 0.32), rgba(30, 27, 75, 0.45));
+      }
+
+      .project-card[data-status="past"] .project-top {
+        background: linear-gradient(120deg, rgba(67, 56, 202, 0.25), rgba(20, 11, 38, 0.7));
+      }
+
+      .project-card[data-takedown="true"] .project-top {
+        background: linear-gradient(120deg, rgba(153, 27, 27, 0.27), rgba(20, 11, 38, 0.75));
+      }
+
+      .project-index {
+        color: rgba(255, 255, 255, 0.55);
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+      }
+
+      .project-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 17px 18px 18px;
+      }
+
+      .project-body h3 {
+        margin-bottom: 2px;
+        font-size: 1.18rem;
+        letter-spacing: -0.035em;
+      }
+
+      .project-subtitle {
+        margin-bottom: 12px;
+        color: var(--purple);
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .project-role {
+        margin-bottom: 16px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .project-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: auto;
+        padding-top: 11px;
+        border-top: 1px solid rgba(168, 85, 247, 0.13);
+      }
+
+      .project-link,
+      .details-button {
+        display: inline-flex;
+        min-height: 31px;
+        align-items: center;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.035);
+        color: #f3e8ff;
+        cursor: pointer;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color 0.18s ease, background 0.18s ease;
+      }
+
+      .project-link:hover,
+      .details-button:hover {
+        border-color: var(--line-bright);
+        background: rgba(147, 51, 234, 0.18);
+      }
+
+      .project-link-discord {
+        border-color: rgba(129, 140, 248, 0.35);
+        background: rgba(88, 101, 242, 0.13);
+      }
+
+      .no-links {
+        align-self: center;
+        color: var(--dim);
+        font-size: 0.76rem;
+      }
+
+      .contact-panel {
+        margin-bottom: 64px;
+        padding: clamp(32px, 6vw, 60px) 24px;
+        border: 1px solid var(--line-bright);
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 50% 0, rgba(147, 51, 234, 0.2), transparent 62%),
+          linear-gradient(135deg, rgba(107, 33, 168, 0.18), rgba(20, 11, 38, 0.76));
+        text-align: center;
+      }
+
+      .contact-panel h2 {
+        margin-bottom: 8px;
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        letter-spacing: -0.055em;
+      }
+
+      .contact-panel p {
+        max-width: 560px;
+        margin: 0 auto 22px;
+        color: var(--muted);
+      }
+
+      footer {
+        padding: 25px 0 38px;
+        border-top: 1px solid rgba(168, 85, 247, 0.14);
+        color: var(--dim);
+        font-size: 0.82rem;
+        text-align: center;
+      }
+
+      .overlay {
+        position: fixed;
+        z-index: 50;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgba(5, 2, 11, 0.78);
+        backdrop-filter: blur(7px);
+      }
+
+      .overlay[hidden] {
+        display: none;
+      }
+
+      .dialog {
+        position: relative;
+        width: min(480px, 100%);
+        max-height: min(86vh, 760px);
+        overflow-y: auto;
+        padding: 28px;
+        border: 1px solid var(--line-bright);
+        border-radius: 20px;
+        background: #130c20;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.64);
+      }
+
+      .dialog h2 {
+        margin: 12px 40px 5px 0;
+        font-size: 1.65rem;
+        letter-spacing: -0.04em;
+      }
+
+      .dialog-role {
+        margin-bottom: 16px;
+        color: var(--purple);
+        font-weight: 600;
+      }
+
+      .dialog-summary {
+        margin: 18px 0 22px;
+        color: var(--muted);
+      }
+
+      .dialog-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .dialog-actions {
+        display: grid;
+        gap: 9px;
+      }
+
+      .dialog-actions .button {
+        border-radius: 9px;
+      }
+
+      .close-button {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        font-size: 1.25rem;
+      }
+
+      .contact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .contact-label {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--dim);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .contact-value {
+        overflow-wrap: anywhere;
+        color: #f3e8ff;
+        font-family: "DM Mono", monospace;
+        font-size: 0.85rem;
+      }
+
+      .copy-button {
+        flex: 0 0 auto;
+        padding: 6px 10px;
+        border: 1px solid rgba(192, 132, 252, 0.35);
+        border-radius: 8px;
+        background: rgba(147, 51, 234, 0.16);
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .dialog-note {
+        min-height: 1.4em;
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding-top: 62px;
+        }
+
+        .hero-card {
+          max-width: 620px;
+        }
+
+        .experience-layout {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: min(100% - 32px, 1160px);
+        }
+
+        .nav {
+          min-height: 64px;
+        }
+
+        .nav-links {
+          gap: 12px;
+        }
+
+        .nav-links a {
+          display: none;
+        }
+
+        .nav-links .button {
+          min-height: 38px;
+          padding-inline: 13px;
+          font-size: 0.82rem;
+        }
+
+        .hero {
+          padding-block: 53px 46px;
+        }
+
+        .hero h1 {
+          font-size: clamp(3.4rem, 17vw, 5rem);
+        }
+
+        .stats-band {
+          margin-bottom: 58px;
+          padding-block: 25px;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 22px;
+        }
+
+        .section {
+          margin-bottom: 60px;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card {
+          min-height: 235px;
+        }
+
+        .timeline-item {
+          grid-template-columns: 28px minmax(0, 1fr);
+        }
+
+        .timeline-item .badge {
+          grid-column: 2;
+        }
+
+        .dialog {
+          padding: 24px 19px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cosmos" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="Cosmicx home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Cosmicx
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <button class="button" type="button" data-open-contact>Contact</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="container hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Integration · Engineering · Community</div>
+          <h1 id="hero-title">Cosmicx</h1>
+          <p class="hero-copy">
+            Roblox developer and Discord community architect focused on integration, engineering, management, configuration, and playtesting across high-impact experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <button class="music-button" id="music-toggle" type="button" aria-pressed="false">
+              <span class="play-icon" id="play-icon" aria-hidden="true">▶</span>
+              <span class="music-label" id="track-status">Play ambient sound</span>
+            </button>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Portfolio highlights">
+          <div class="hero-card-label">At a glance</div>
+          <div class="proof-item">
+            <div>
+              <div class="proof-value">1B+</div>
+              <div class="proof-caption">Combined visits</div>
+            </div>
+            <span class="proof-tag">Scale</span>
+          </div>
+          <div class="proof-item">
+            <div>
+              <div class="proof-value">10 projects</div>
+              <div class="proof-caption">5 active · 5 past</div>
+            </div>
+            <span class="proof-tag">Portfolio</span>
+          </div>
+          <div class="proof-item">
+            <div>
+              <div class="proof-value">Since 2022</div>
+              <div class="proof-caption">Roblox &amp; Discord</div>
+            </div>
+            <span class="proof-tag">Experience</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats-band" aria-label="Portfolio statistics">
+        <div class="container stats-grid">
+          <div><div class="stat-value">1B+</div><div class="stat-label">Combined visits</div></div>
+          <div><div class="stat-value">5</div><div class="stat-label">Active developments</div></div>
+          <div><div class="stat-value">5</div><div class="stat-label">Past developments</div></div>
+          <div><div class="stat-value">2022</div><div class="stat-label">Active since</div></div>
+        </div>
+      </section>
+
+      <section class="container section experience-layout" id="experience">
+        <div class="experience-copy">
+          <span class="section-kicker">Experience index</span>
+          <h2>Role timeline</h2>
+          <p>
+            Across Roblox development, QA playtesting, moderation leadership, and Discord community architecture. Select a role to see more.
+          </p>
+          <div class="chips" aria-label="Areas of expertise">
+            <span class="chip">Integration</span>
+            <span class="chip">Engineering</span>
+            <span class="chip">Tools</span>
+            <span class="chip">GFX &amp; VFX</span>
+            <span class="chip">Staff management</span>
+            <span class="chip">Playtesting</span>
+            <span class="chip">Discord architecture</span>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-list" aria-label="Experience roles"></div>
+      </section>
+
+      <section class="container section" id="projects">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Selected work</span>
+            <h2>Developments showcase</h2>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All (10)</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active (5)</button>
+            <button class="filter-button" type="button" data-filter="past" aria-pressed="false">Past (5)</button>
+          </div>
+        </div>
+        <p class="section-intro">
+          A selection of teams and experiences I have supported through testing, integration, moderation, and community operations.
+        </p>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <section class="container">
+        <div class="contact-panel">
+          <span class="section-kicker">Have a project in mind?</span>
+          <h2>Let’s build something unforgettable.</h2>
+          <p>Open for Roblox integration, QA testing, moderation management, and Discord server architecture.</p>
+          <button class="button" type="button" data-open-contact>Get in touch</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© <span id="year"></span> Cosmicx — Roblox Developer &amp; Community Architect</div>
+    </footer>
+
+    <div class="overlay" id="details-overlay" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="details-title" aria-describedby="details-summary">
+        <button class="close-button" type="button" data-close-overlay aria-label="Close details">×</button>
+        <div id="details-badge"></div>
+        <h2 id="details-title"></h2>
+        <div class="dialog-role" id="details-role"></div>
+        <div class="dialog-meta" id="details-meta"></div>
+        <p class="dialog-summary" id="details-summary"></p>
+        <div class="dialog-actions" id="details-actions"></div>
+      </section>
+    </div>
+
+    <div class="overlay" id="contact-overlay" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <button class="close-button" type="button" data-close-overlay aria-label="Close contact details">×</button>
+        <span class="section-kicker">Let’s connect</span>
+        <h2 id="contact-title">Contact Cosmicx</h2>
+        <p class="dialog-summary">Reach out directly on Discord or connect on Roblox.</p>
+        <div class="contact-row">
+          <div><span class="contact-label">Discord username</span><span class="contact-value">.cosmicxgalaxarx.</span></div>
+          <button class="copy-button" type="button" data-copy=".cosmicxgalaxarx.">Copy</button>
+        </div>
+        <div class="contact-row">
+          <div><span class="contact-label">Discord user ID</span><span class="contact-value">1408440380445167666</span></div>
+          <button class="copy-button" type="button" data-copy="1408440380445167666">Copy</button>
+        </div>
+        <div class="contact-row">
+          <div><span class="contact-label">Roblox username</span><span class="contact-value">Gab201293</span></div>
+          <button class="copy-button" type="button" data-copy="Gab201293">Copy</button>
+        </div>
+        <a class="button" href="https://discord.com/users/1408440380445167666" target="_blank" rel="noopener noreferrer">Open Discord profile ↗</a>
+        <p class="dialog-note" id="copy-status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <script>
+      const developments = [
+        {
+          name: "Mango Jungles",
+          subtitle: "Protect The House From Monsters",
+          status: "active",
+          role: "Official Playtester & Contributor (Playtest Department)",
+          timeframe: "Active",
+          summary: "Testing updates, reporting bugs, and contributing feedback for Protect The House From Monsters under Mango Jungles.",
+          gameUrl: null,
+          groupUrl: null,
+          discordUrl: "https://discord.gg/gDgs3RF5Dj"
+        },
+        {
+          name: "Revenant Games Studios",
+          subtitle: "The Break Out",
+          status: "active",
+          role: "Moderator & Support",
+          timeframe: "Since Feb 15, 2026",
+          summary: "Serving on the moderation and support team for The Break Out, assisting players and maintaining community standards.",
+          gameUrl: "https://www.roblox.com/games/13156528982/The-Breakout",
+          groupUrl: "https://www.roblox.com/communities/4638741/Revenant-Games-Studios#!/about",
+          discordUrl: "https://discord.gg/qa8AzAj27c"
+        },
+        {
+          name: "San Diego Roleplay",
+          subtitle: "San Diego Community",
+          status: "active",
+          role: "QA Playtester",
+          timeframe: "Active",
+          summary: "Quality assurance playtesting for San Diego Roleplay, validating features and reporting gameplay issues prior to release.",
+          gameUrl: "https://www.roblox.com/games/136020512003847/San-Diego-Roleplay",
+          groupUrl: "https://www.roblox.com/communities/177149320/San-Diego-Community",
+          discordUrl: "https://discord.gg/sandiegorp"
+        },
+        {
+          name: "Kibrix Contact",
+          subtitle: "Dreamfish Studio",
+          status: "active",
+          role: "Tester",
+          timeframe: "Active",
+          summary: "Testing across multiple developments under Dreamfish Studio. No single game link is listed because testing spans several titles.",
+          gameUrl: null,
+          groupUrl: "https://www.roblox.com/communities/34551110/Dreamfish-Studio#!/about",
+          discordUrl: "https://discord.gg/kibrix-contact-1111943232943820810"
+        },
+        {
+          name: "Melt & Steal an Egg",
+          subtitle: "5 For 5 Games",
+          status: "active",
+          role: "Tester",
+          timeframe: "Active",
+          summary: "Playtesting updates, mechanics, and edge cases for Melt & Steal an Egg under 5 For 5 Games.",
+          gameUrl: "https://www.roblox.com/games/111605641107400/Melt-Steal-an-Egg",
+          groupUrl: "https://www.roblox.com/communities/429094861/5-For-5-Games",
+          discordUrl: "https://discord.gg/uQ4aEJ362h"
+        },
+        {
+          name: "Elemental Magic Arena",
+          subtitle: "Past experience",
+          status: "past",
+          role: "Integration Developer & Assistant Administrative Management",
+          timeframe: "Started Jan 2026 · Resigned",
+          stats: "124,363,166 visits · 2,000–12,000 CCU",
+          summary: "Handled server integration, systems configuration, and assistant administrative management for Elemental Magic Arena. No Roblox group is associated with this project.",
+          gameUrl: "https://www.roblox.com/games/7243409883/Elemental-Magic-Arena",
+          groupUrl: null,
+          discordUrl: "https://discord.gg/elementalmagicarena"
+        },
+        {
+          name: "The Kinetic Abilities",
+          subtitle: "TKA",
+          status: "past",
+          role: "Moderator & Support Department",
+          timeframe: "Joined Jan 5, 2026 · Returned Jun 24, 2026 · Retired",
+          stats: "63,108,837 visits · 50–100 CCU",
+          summary: "Served in the Moderation and Support Department for The Kinetic Abilities, resolving player reports and assisting with day-to-day community operations.",
+          gameUrl: "https://www.roblox.com/games/4951130016/The-Kinetic-Abilities",
+          groupUrl: "https://www.roblox.com/communities/6116142/The-Kinetic-Abilities",
+          discordUrl: "https://discord.gg/tka"
+        },
+        {
+          name: "Dodge or Die",
+          subtitle: "AllOut Games",
+          status: "past",
+          role: "Head Moderator & Staff Management Authority",
+          timeframe: "Retired / Resigned",
+          summary: "Led the Moderation Department as Head Moderator and Staff Management authority, authoring the official Staff & Moderator Handbook.",
+          gameUrl: "https://www.roblox.com/games/131794278839305/Dodge-or-Die",
+          groupUrl: "https://www.roblox.com/communities/803410087/AllOut-Games",
+          discordUrl: null
+        },
+        {
+          name: "Manhunt",
+          subtitle: "ManHunt Official",
+          status: "past",
+          role: "Moderator & Support",
+          timeframe: "3–5 months · Retired",
+          summary: "Served on the moderation and support team for Manhunt, owned by Zyonic, the same founder as Dodge or Die.",
+          gameUrl: "https://www.roblox.com/games/135960504898541/ManHunt",
+          groupUrl: "https://www.roblox.com/communities/33488302/ManHunt-Official",
+          discordUrl: null
+        },
+        {
+          name: "Vampire Life",
+          subtitle: "Taken down (2026)",
+          status: "past",
+          role: "Moderator & Events Team Assistant Manager",
+          timeframe: "Resigned · Taken down 2026",
+          summary: "Served as Moderator and Events Team Assistant Manager for Vampire Life before the experience was taken down in 2026.",
+          gameUrl: null,
+          groupUrl: null,
+          discordUrl: null,
+          takedown: true
+        }
+      ];
+
+      const timeline = document.getElementById("timeline-list");
+      const projectGrid = document.getElementById("project-grid");
+      const detailsOverlay = document.getElementById("details-overlay");
+      const contactOverlay = document.getElementById("contact-overlay");
+      let activeOverlay = null;
+      let previousFocus = null;
+
+      function createBadge(item) {
+        const badge = document.createElement("span");
+        badge.className = `badge ${item.takedown ? "badge-takedown" : item.status === "active" ? "badge-active" : "badge-past"}`;
+        badge.textContent = item.takedown ? "Taken down" : item.status === "active" ? "Active" : "Past";
+        return badge;
+      }
+
+      function createExternalLink(url, label, extraClass = "") {
+        const link = document.createElement("a");
+        link.className = `project-link ${extraClass}`.trim();
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = label;
+        return link;
+      }
+
+      function openOverlay(overlay, focusTarget) {
+        if (activeOverlay) closeOverlay();
+        previousFocus = document.activeElement;
+        activeOverlay = overlay;
+        overlay.hidden = false;
+        focusTarget.focus();
+      }
+
+      function closeOverlay() {
+        if (!activeOverlay) return;
+        activeOverlay.hidden = true;
+        activeOverlay = null;
+        if (previousFocus instanceof HTMLElement) previousFocus.focus();
+      }
+
+      function showDetails(item) {
+        const title = document.getElementById("details-title");
+        document.getElementById("details-badge").replaceChildren(createBadge(item));
+        title.textContent = item.name;
+        document.getElementById("details-role").textContent = item.role;
+        document.getElementById("details-summary").textContent = item.summary;
+
+        const meta = document.getElementById("details-meta");
+        meta.replaceChildren();
+        [item.subtitle, item.timeframe, item.stats].filter(Boolean).forEach((value) => {
+          const chip = document.createElement("span");
+          chip.className = "meta-chip";
+          chip.textContent = value;
+          meta.append(chip);
+        });
+
+        const actions = document.getElementById("details-actions");
+        actions.replaceChildren();
+        if (item.gameUrl) actions.append(createExternalLink(item.gameUrl, "Play game ↗", "button"));
+        if (item.groupUrl) actions.append(createExternalLink(item.groupUrl, "Roblox group ↗", "button button-secondary"));
+        if (item.discordUrl) actions.append(createExternalLink(item.discordUrl, "Join Discord ↗", "button button-secondary"));
+        if (!actions.childElementCount) {
+          const note = document.createElement("p");
+          note.className = "dialog-note";
+          note.textContent = "No active external links are available for this experience.";
+          actions.append(note);
+        }
+        openOverlay(detailsOverlay, document.querySelector("#details-overlay .close-button"));
+      }
+
+      developments.forEach((item, index) => {
+        const row = document.createElement("button");
+        row.className = "timeline-item";
+        row.type = "button";
+        row.setAttribute("aria-label", `View ${item.name}, ${item.role}`);
+
+        const number = document.createElement("span");
+        number.className = "timeline-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const text = document.createElement("span");
+        const name = document.createElement("span");
+        name.className = "timeline-name";
+        name.textContent = item.name;
+        const role = document.createElement("span");
+        role.className = "timeline-role";
+        role.textContent = item.role;
+        text.append(name, role);
+        row.append(number, text, createBadge(item));
+        row.addEventListener("click", () => showDetails(item));
+        timeline.append(row);
+
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.dataset.status = item.status;
+        card.dataset.takedown = String(Boolean(item.takedown));
+
+        const top = document.createElement("div");
+        top.className = "project-top";
+        top.append(createBadge(item));
+        const cardIndex = document.createElement("span");
+        cardIndex.className = "project-index";
+        cardIndex.textContent = `#${String(index + 1).padStart(2, "0")}`;
+        top.append(cardIndex);
+
+        const body = document.createElement("div");
+        body.className = "project-body";
+        const heading = document.createElement("h3");
+        heading.textContent = item.name;
+        const subtitle = document.createElement("div");
+        subtitle.className = "project-subtitle";
+        subtitle.textContent = item.subtitle;
+        const projectRole = document.createElement("p");
+        projectRole.className = "project-role";
+        projectRole.textContent = item.role;
+
+        const actions = document.createElement("div");
+        actions.className = "project-actions";
+        if (item.gameUrl) actions.append(createExternalLink(item.gameUrl, "Play ↗"));
+        if (item.groupUrl) actions.append(createExternalLink(item.groupUrl, "Group ↗"));
+        if (item.discordUrl) actions.append(createExternalLink(item.discordUrl, "Discord ↗", "project-link-discord"));
+        if (!actions.childElementCount) {
+          const note = document.createElement("span");
+          note.className = "no-links";
+          note.textContent = "No active links";
+          actions.append(note);
+        }
+        const detailsButton = document.createElement("button");
+        detailsButton.className = "details-button";
+        detailsButton.type = "button";
+        detailsButton.textContent = "Details";
+        detailsButton.addEventListener("click", () => showDetails(item));
+        actions.append(detailsButton);
+        body.append(heading, subtitle, projectRole, actions);
+        card.append(top, body);
+        projectGrid.append(card);
+      });
+
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach((filter) => {
+            filter.setAttribute("aria-pressed", String(filter === button));
+          });
+          const filter = button.dataset.filter;
+          projectGrid.querySelectorAll(".project-card").forEach((card) => {
+            card.hidden = filter !== "all" && card.dataset.status !== filter;
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-open-contact]").forEach((button) => {
+        button.addEventListener("click", () => openOverlay(contactOverlay, contactOverlay.querySelector(".close-button")));
+      });
+
+      document.querySelectorAll("[data-close-overlay]").forEach((button) => {
+        button.addEventListener("click", closeOverlay);
+      });
+
+      [detailsOverlay, contactOverlay].forEach((overlay) => {
+        overlay.addEventListener("click", (event) => {
+          if (event.target === overlay) closeOverlay();
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeOverlay();
+        if (event.key !== "Tab" || !activeOverlay) return;
+        const focusable = [...activeOverlay.querySelectorAll("a[href], button:not([disabled])")];
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const status = document.getElementById("copy-status");
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            button.textContent = "Copied!";
+            status.textContent = "Copied to clipboard.";
+            window.setTimeout(() => { button.textContent = "Copy"; }, 1400);
+          } catch (error) {
+            status.textContent = "Clipboard access is unavailable. You can select and copy the contact details above.";
+            console.error("Could not copy contact information:", error);
+          }
+        });
+      });
+
+      const musicToggle = document.getElementById("music-toggle");
+      const trackStatus = document.getElementById("track-status");
+      let audioContext;
+
+      musicToggle.addEventListener("click", async () => {
+        try {
+          if (!audioContext) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) throw new Error("Web Audio is not supported in this browser.");
+            audioContext = new AudioContextClass();
+            const gain = audioContext.createGain();
+            gain.gain.value = 0.035;
+            gain.connect(audioContext.destination);
+            [110, 164.81, 220, 261.63].forEach((frequency) => {
+              const oscillator = audioContext.createOscillator();
+              oscillator.type = "sine";
+              oscillator.frequency.value = frequency;
+              oscillator.connect(gain);
+              oscillator.start();
+            });
+          }
+
+          if (audioContext.state === "running") {
+            await audioContext.suspend();
+            musicToggle.setAttribute("aria-pressed", "false");
+            document.getElementById("play-icon").textContent = "▶";
+            trackStatus.textContent = "Play ambient sound";
+          } else {
+            await audioContext.resume();
+            musicToggle.setAttribute("aria-pressed", "true");
+            document.getElementById("play-icon").textContent = "Ⅱ";
+            trackStatus.textContent = "Ambient sound playing";
+          }
+        } catch (error) {
+          trackStatus.textContent = "Ambient sound unavailable";
+          console.error("Could not start ambient audio:", error);
+        }
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
